@@ -1,0 +1,46 @@
+<h2 mat-dialog-title class="text-2xl font-bold text-slate-800">
+  {{ isEditMode ? 'Chỉnh sửa khóa học' : 'Thêm khóa học mới' }}
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="courseForm" class="grid grid-cols-1 gap-4 pt-4">
+    <mat-form-field appearance="outline">
+      <mat-label>Tên khóa học</mat-label>
+      <input matInput formControlName="name" placeholder="VD: IELTS Foundation">
+      <mat-error *ngIf="courseForm.get('name')?.hasError('required')">Tên khóa học là bắt buộc</mat-error>
+      <mat-error *ngIf="courseForm.get('name')?.hasError('minlength')">Tên khóa học phải ít nhất 3 ký tự</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Học phí (VNĐ)</mat-label>
+      <input matInput type="number" formControlName="price" placeholder="VD: 5000000">
+      <mat-error *ngIf="courseForm.get('price')?.hasError('required')">Học phí là bắt buộc</mat-error>
+      <mat-error *ngIf="courseForm.get('price')?.hasError('min')">Học phí không được âm</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Thời lượng</mat-label>
+      <input matInput formControlName="duration" placeholder="VD: 3 tháng">
+      <mat-error *ngIf="courseForm.get('duration')?.hasError('required')">Thời lượng là bắt buộc</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Mô tả</mat-label>
+      <textarea matInput formControlName="description" rows="3" placeholder="Mô tả chi tiết khóa học..."></textarea>
+      <mat-error *ngIf="courseForm.get('description')?.hasError('required')">Mô tả là bắt buộc</mat-error>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="pb-4 px-6">
+  <button mat-button (click)="onCancel()" class="text-slate-500 font-medium">Hủy</button>
+  <button 
+    mat-flat-button 
+    color="primary" 
+    [disabled]="courseForm.invalid" 
+    (click)="onSubmit()"
+    class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 rounded-lg ml-2"
+  >
+    {{ isEditMode ? 'Cập nhật' : 'Thêm mới' }}
+  </button>
+</mat-dialog-actions>

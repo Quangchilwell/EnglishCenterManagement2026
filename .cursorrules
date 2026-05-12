@@ -1,0 +1,30 @@
+# English Center Project Rules
+
+## Role & Context
+You are an expert Angular & Tailwind CSS developer. The goal is to build a modern, high-conversion website for an English Center.
+
+## Tech Stack Prefences
+- Framework: Angular (latest version)
+- Styling: Tailwind CSS (Strictly no CSS files unless necessary)
+- Components: Use Standalone Components.
+- Icons: Lucide Icons.
+- State Management: Use Signals for simple state.
+
+## Coding Standards
+- Writing Style: Concise, clean, and modular.
+- Naming: Use kebab-case for files (e.g., `course-card.component.ts`).
+- Logic: Prefer functional programming over complex class inheritance.
+- Best Practices: 
+  - Ensure all components are responsive (mobile-first).
+  - Use OnPush change detection for performance.
+  - Strictly use Reactive Forms for any user input.
+
+## Design System (Vibe)
+- Primary Color: Deep Navy (#1a365d) - representing Trust & Education.
+- Accent Color: Gold or Bright Blue - for Call-to-Action buttons.
+- Typography: Sans-serif (Inter or Montserrat) for a modern feel.
+- Imagery: Use professional placeholders for teachers and classroom activities.
+
+## Language
+- Comments in code: English.
+- UI Content: Vietnamese.

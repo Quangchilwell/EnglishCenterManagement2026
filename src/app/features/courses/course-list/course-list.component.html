@@ -1,0 +1,99 @@
+<div class="space-y-6 p-6">
+  <header class="flex justify-between items-center">
+    <div>
+      <h1 class="text-3xl font-bold text-slate-900">Quản lý Khóa học</h1>
+      <p class="text-slate-500">Xem, thêm mới và cập nhật thông tin các khóa học của trung tâm.</p>
+    </div>
+    <button 
+      (click)="openAddDialog()"
+      class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-indigo-700 transition-colors flex items-center gap-2"
+    >
+      <lucide-angular [img]="Plus" [size]="20"></lucide-angular>
+      Thêm Khóa học
+    </button>
+  </header>
+
+  <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+    <div class="p-4 border-b border-slate-100 flex items-center">
+      <div class="relative w-full max-w-md">
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          <lucide-angular [img]="Search" [size]="18" class="text-slate-400"></lucide-angular>
+        </div>
+        <input 
+          type="text" 
+          (keyup)="applyFilter($event)" 
+          placeholder="Tìm kiếm khóa học..." 
+          class="block w-full pl-10 pr-3 py-2 border border-slate-200 rounded-xl leading-5 bg-slate-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all text-sm"
+        >
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table mat-table [dataSource]="dataSource" matSort class="w-full">
+        
+        <!-- Name Column -->
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="bg-slate-50 text-slate-600 font-semibold py-4 px-6 text-left border-b border-slate-100">Tên khóa học</th>
+          <td mat-cell *matCellDef="let course" class="py-4 px-6 border-b border-slate-50 font-medium text-slate-800">{{course.name}}</td>
+        </ng-container>
+
+        <!-- Price Column -->
+        <ng-container matColumnDef="price">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="bg-slate-50 text-slate-600 font-semibold py-4 px-6 text-left border-b border-slate-100">Học phí</th>
+          <td mat-cell *matCellDef="let course" class="py-4 px-6 border-b border-slate-50 text-slate-600">{{course.price | number}} VNĐ</td>
+        </ng-container>
+
+        <!-- Duration Column -->
+        <ng-container matColumnDef="duration">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="bg-slate-50 text-slate-600 font-semibold py-4 px-6 text-left border-b border-slate-100">Thời lượng</th>
+          <td mat-cell *matCellDef="let course" class="py-4 px-6 border-b border-slate-50 text-slate-600">{{course.duration}}</td>
+        </ng-container>
+
+        <!-- Description Column -->
+        <ng-container matColumnDef="description">
+          <th mat-header-cell *matHeaderCellDef class="bg-slate-50 text-slate-600 font-semibold py-4 px-6 text-left border-b border-slate-100">Mô tả</th>
+          <td mat-cell *matCellDef="let course" class="py-4 px-6 border-b border-slate-50 text-slate-500 truncate max-w-xs">{{course.description}}</td>
+        </ng-container>
+
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef class="bg-slate-50 text-slate-600 font-semibold py-4 px-6 text-right border-b border-slate-100">Thao tác</th>
+          <td mat-cell *matCellDef="let course" class="py-4 px-6 border-b border-slate-50 text-right">
+            <div class="flex justify-end gap-2">
+              <button 
+                (click)="openEditDialog(course)"
+                class="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+                title="Chỉnh sửa"
+              >
+                <lucide-angular [img]="Edit2" [size]="18"></lucide-angular>
+              </button>
+              <button 
+                (click)="deleteCourse(course)"
+                class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                title="Xóa"
+              >
+                <lucide-angular [img]="Trash2" [size]="18"></lucide-angular>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="hover:bg-slate-50/50 transition-colors"></tr>
+
+        <!-- Row shown when there is no matching data. -->
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell p-8 text-center text-slate-400" colspan="5">
+            Không tìm thấy khóa học nào phù hợp với bộ lọc.
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <mat-paginator 
+      [pageSizeOptions]="[5, 10, 25, 100]" 
+      aria-label="Chọn trang khóa học"
+      class="border-t border-slate-100"
+    ></mat-paginator>
+  </div>
+</div>

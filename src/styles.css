@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* Fix Material Outline Notch display issue with Tailwind CSS */
+.mdc-notched-outline__leading,
+.mdc-notched-outline__notch,
+.mdc-notched-outline__trailing {
+  border-style: none !important;
+  border-top-style: solid !important;
+  border-bottom-style: solid !important;
+}
+
+.mdc-notched-outline__leading {
+  border-left-style: solid !important;
+}
+
+.mdc-notched-outline__trailing {
+  border-right-style: solid !important;
+}

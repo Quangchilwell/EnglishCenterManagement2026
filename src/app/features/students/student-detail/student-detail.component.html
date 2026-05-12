@@ -1,0 +1,78 @@
+<div class="p-6 max-w-4xl mx-auto" *ngIf="student">
+  <button 
+    routerLink="/students"
+    class="flex items-center gap-2 text-slate-500 hover:text-indigo-600 transition-colors mb-6 group"
+  >
+    <lucide-angular [img]="ArrowLeft" [size]="20" class="group-hover:-translate-x-1 transition-transform"></lucide-angular>
+    Quay lại danh sách
+  </button>
+
+  <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xl">
+    <!-- Header/Cover -->
+    <div class="h-32 bg-gradient-to-r from-indigo-500 to-purple-600"></div>
+    
+    <div class="px-8 pb-8">
+      <div class="relative flex flex-col md:flex-row gap-6 -mt-12 items-end md:items-center">
+        <!-- Avatar -->
+        <div class="w-32 h-32 rounded-3xl p-1 bg-white shadow-lg">
+          <img [src]="student.avatar" [alt]="student.name" class="w-full h-full rounded-2xl object-cover">
+        </div>
+        
+        <div class="flex-1">
+          <div class="flex flex-wrap items-center gap-3 mb-2">
+            <h1 class="text-3xl font-bold text-slate-900">{{student.name}}</h1>
+            <span 
+              [class]="student.tuitionStatus === 'paid' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'"
+              class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"
+            >
+              <lucide-angular [img]="student.tuitionStatus === 'paid' ? CheckCircle : Clock" [size]="14"></lucide-angular>
+              {{student.tuitionStatus === 'paid' ? 'Học phí: Đã đóng' : 'Học phí: Chưa đóng'}}
+            </span>
+          </div>
+          <p class="text-slate-500 flex items-center gap-2">
+            <lucide-angular [img]="BookOpen" [size]="18" class="text-indigo-500"></lucide-angular>
+            Đang theo học: <span class="font-semibold text-indigo-600">{{student.course}}</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+          <div class="flex items-center gap-3 mb-1">
+            <lucide-angular [img]="Mail" [size]="18" class="text-slate-400"></lucide-angular>
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Email</span>
+          </div>
+          <p class="text-slate-900 font-medium">{{student.email}}</p>
+        </div>
+        
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+          <div class="flex items-center gap-3 mb-1">
+            <lucide-angular [img]="Phone" [size]="18" class="text-slate-400"></lucide-angular>
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Số điện thoại</span>
+          </div>
+          <p class="text-slate-900 font-medium">{{student.phone}}</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+          <div class="flex items-center gap-3 mb-1">
+            <lucide-angular [img]="Calendar" [size]="18" class="text-slate-400"></lucide-angular>
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Ngày nhập học</span>
+          </div>
+          <p class="text-slate-900 font-medium">{{student.joinDate | date:'dd/MM/yyyy'}}</p>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-8 border-t border-slate-100">
+        <h3 class="text-lg font-bold text-slate-900 mb-4">Lịch sử học tập</h3>
+        <div class="p-8 text-center text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+          Chưa có dữ liệu lịch sử học tập.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="flex flex-col items-center justify-center py-20" *ngIf="!student">
+  <p class="text-slate-500">Không tìm thấy thông tin học viên.</p>
+  <button routerLink="/students" class="mt-4 text-indigo-600 font-bold hover:underline">Quay lại danh sách</button>
+</div>
